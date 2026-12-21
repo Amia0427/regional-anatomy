@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>局部解剖学期末复习学习库 · 重点名词解释（31 个原表重点词 + 28 个拓展词）</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/print.css" media="print" />
+  <style>
+    /* Glossary Workspace Scoped Styles (Using Atlas Crisp Tokens) */
+    .glossary-progress-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .glossary-progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .glossary-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .glossary-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    .glossary-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .glossary-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glossary-search-box {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .mode-tab-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .mode-tab-btn.is-active {
+      color: #092024;
+    }
+
+    .glossary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glossary-card.is-mandatory-card {
+      border-left: 4px solid var(--danger);
+    }
+
+    .glossary-card.is-mastered {
+      border-color: var(--success-bd);
+    }
+
+    .glossary-card.is-deeplink-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+    }
+
+    .glossary-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-term-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-right: 6px;
+    }
+
+    .glossary-term-cn {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .glossary-term-en {
+      margin-top: 3px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .glossary-dims {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.91rem;
+    }
+
+    .glossary-dim-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+    }
+
+    .glossary-dim-row--mnemonic {
+      background: var(--exam-bg);
+      border: 1px solid var(--exam-bd);
+    }
+
+    .glossary-dim-label {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .glossary-dim-val {
+      min-width: 0;
+      color: var(--text-primary);
+    }
+
+    .glossary-card-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glossary-mask-field {
+      border-radius: var(--radius-sm);
+      padding: 2px 6px;
+      transition: filter 0.18s ease, background-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .glossary-mask-field:not(.is-masked):hover {
+      background: var(--accent-soft);
+    }
+
+    /* Flashcard Deck */
+    .flashcard-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .flashcard-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .flashcard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      min-height: 280px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .flashcard-front-center {
+      text-align: center;
+      padding: 28px 10px;
+    }
+
+    .flashcard-prompt-word {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin: 10px 0 8px;
+      word-break: break-word;
+    }
+
+    .flashcard-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Bilingual Quiz Panel */
+    .bilingual-quiz-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .bilingual-quiz-setup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .bilingual-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bilingual-input-row input {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+      .glossary-progress-card {
+        grid-template-columns: 1fr;
+      }
+
+      .glossary-dim-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .glossary-card {
+        padding: 14px;
+      }
+    }
+
+    @media print {
+      .glossary-toolbar,
+      .mode-tabs,
+      .flashcard-nav-bar,
+      .bilingual-quiz-setup,
+      .glossary-master-btn {
+        display: none !important;
+      }
+
+      .glossary-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-region="glossary">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-badge" aria-hidden="true">局</span>
+        <span class="brand-text">局部解剖学复习库</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览绪论</a>
+        <a class="nav-link" href="lower-limb.html">下肢</a>
+        <a class="nav-link" href="upper-limb.html">上肢</a>
+        <a class="nav-link" href="neck.html">颈部</a>
+        <a class="nav-link" href="thorax.html">胸部</a>
+        <a class="nav-link" href="abdomen.html">腹部</a>
+        <a class="nav-link" href="pelvis-perineum.html">盆部会阴</a>
+        <a class="nav-link is-active" href="glossary.html">名词解释</a>
+        <a class="nav-link" href="quiz-bank.html">实战题库</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn toc-drawer-btn" aria-label="打开本页目录" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span>目录</span>
+        </button>
+        <button type="button" class="icon-btn search-trigger" aria-label="全库离线检索">
+          <span aria-hidden="true">🔍</span><span class="btn-label-hide-sm">搜索</span><span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="切换深浅色主题" aria-pressed="false">
+          <span aria-hidden="true">☾</span><span class="btn-label-hide-sm">深色</span>
+        </button>
+        <button type="button" class="icon-btn print-btn" aria-label="一键展开并打印或导出PDF">
+          <span aria-hidden="true">🖨</span><span class="btn-label-hide-sm">打印/PDF</span>
+        </button>
+        <button type="button" class="icon-btn nav-drawer-btn" aria-label="打开页面导航菜单" aria-expanded="false">
+          <span>导航</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar-toc" aria-label="本页目录"></aside>
+
+    <main class="main-content" data-region="glossary">
+      <section class="page-hero" id="sec-glossary-overview">
+        <div class="hero-eyebrow">人体解剖学 B · 名词解释突击与中英双语训练模块</div>
+        <h1 class="page-title">名词解释库（31 个原表重点词 + 28 个拓展词）</h1>
+        <p class="page-subtitle">
+          《人体解剖学 B 重点专有名词》所列的 31 个中英文术语标为<span class="badge badge-mandatory">原表重点词</span>，另收录六个区域的 28 个<span class="badge badge-highyield">拓展词</span>。原表反映复习重点，不代表考试范围或命题承诺。
+        </p>
+
+        <div class="glossary-progress-card" aria-label="名词掌握进度">
+          <div>
+            <div class="glossary-progress-meta">
+              <span id="glossary-mastery-label">总掌握进度：0 / 59（原表重点词 31 词已掌握 0 / 31）</span>
+              <span id="glossary-mastery-pct" class="text-muted">0%</span>
+            </div>
+            <div class="glossary-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="glossary-progress-bar">
+              <div class="glossary-progress-fill" id="glossary-progress-fill"></div>
+            </div>
+          </div>
+          <div class="layer-controls" style="margin:0;">
+            <button type="button" class="btn btn-sm" id="glossary-reset-mastery">重置掌握记录</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-heading" id="sec-glossary-table">
+          <span>一、《人体解剖学 B 重点专有名词》原对照表图</span>
+          <span class="badge badge-source">课件原图 · 31 个原表重点词</span>
+        </h2>
+
+        <details class="layer-item" open>
+          <summary class="layer-summary">
+            <span class="layer-depth">原表对照</span>
+            <span class="layer-name">点击展开/收起《人体解剖学 B 重点专有名词》中英文对照表原图（支持灯箱放大）</span>
+          </summary>
+          <div class="layer-body">
+            <figure class="atlas-fig" style="margin-bottom:10px;">
+              <img
+                src="assets/images/glossary/Image_1797662162962_657.png"
+                data-lightbox="true"
+                data-title="人体解剖学B重点专有名词中英文对照表（31词）"
+                data-source="Image_1797662162962_657.md"
+                alt="人体解剖学B重点专有名词中英文对照表"
+              />
+              <figcaption>
+                原表：31 个重点专有名词中英文对照。<span class="source-cite">来源: Image_1797662162962_657.md (#1–#31)</span>
+              </figcaption>
+            </figure>
+            <div class="callout callout--clinical" style="margin:0;">
+              <div class="callout-title">
+                <span>原图英文列宽截断校注（#20 与 #24）</span>
+                <span class="badge badge-exam">原表校勘提示</span>
+              </div>
+              <p style="margin:0;font-size:0.88rem;">
+                原对照表 PNG 图像因表格列宽截断，第 20 项显示为 <code>suspensory ligament of the</code>（完整英文为 <strong>suspensory ligament of the thyroid gland</strong>，甲状腺悬韧带），第 24 项显示为 <code>triangle of ductus arterios</code>（完整英文为 <strong>triangle of ductus arteriosus</strong>，动脉导管三角）。本词库均已补全完整标准英文并在对应词条中保留截断说明；另第 14 项保留原表拼写 <code>ulnarcarpal canal</code>（尺侧腕管），第 29 项保留 <code>calot triangle</code>。
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-heading" id="sec-glossary-workspace">
+          <span>二、重点名词四模式学习与五维精讲工作台</span>
+          <span class="badge badge-ai">五维踩分＋交互自测</span>
+        </h2>
+
+        <div class="glossary-toolbar" id="glossary-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="名词学习模式切换">
+            <button type="button" class="mode-tab-btn is-active" role="tab" aria-selected="true" data-mode="list">精讲列表模式</button>
+            <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-mode="mask">遮罩背诵模式</button>
+            <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-mode="flashcard">闪卡自测模式</button>
+            <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-mode="quiz">中英互测模式</button>
+          </div>
+
+          <div class="glossary-filter-row" aria-label="原表重点词与关键词筛选">
+            <button type="button" class="filter-chip is-active" data-mandatory-filter="all">全部名词 (59)</button>
+            <button type="button" class="filter-chip" data-mandatory-filter="mandatory">仅看 31 个原表重点词</button>
+            <input
+              type="search"
+              id="glossary-search-input"
+              class="glossary-search-box"
+              placeholder="筛选中文名、英文术语、境界/内容/临床/口诀..."
+              aria-label="搜索名词词条"
+            />
+          </div>
+
+          <div class="glossary-filter-row" id="glossary-region-pills" aria-label="按解剖区域筛选">
+            <button type="button" class="filter-chip is-active" data-region-filter="all">全部区域</button>
+            <button type="button" class="filter-chip" data-region-filter="lower-limb">下肢</button>
+            <button type="button" class="filter-chip" data-region-filter="upper-limb">上肢</button>
+            <button type="button" class="filter-chip" data-region-filter="neck">颈部</button>
+            <button type="button" class="filter-chip" data-region-filter="thorax">胸部</button>
+            <button type="button" class="filter-chip" data-region-filter="abdomen">腹部</button>
+            <button type="button" class="filter-chip" data-region-filter="pelvis-perineum">盆部与会阴</button>
+          </div>
+
+          <div class="glossary-filter-row" style="justify-content:space-between;font-size:0.84rem;color:var(--text-muted);">
+            <span id="glossary-result-count">当前显示 59 个词条（31 个原表重点词已置顶）</span>
+            <span id="glossary-mode-hint">提示：点击“标为已掌握”可同步更新全库首页掌握度统计。</span>
+          </div>
+        </div>
+
+        <div id="glossary-stage" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p style="margin:0;">局部解剖学（人体解剖学 B）离线复习学习库 · 课程资料与拓展练习</p>
+  </footer>
+
+  <script defer src="assets/js/data-registry.js"></script>
+  <script defer src="assets/js/data-intro.js"></script>
+  <script defer src="assets/js/data-lower-limb.js"></script>
+  <script defer src="assets/js/data-upper-limb.js"></script>
+  <script defer src="assets/js/data-neck.js"></script>
+  <script defer src="assets/js/data-thorax.js"></script>
+  <script defer src="assets/js/data-abdomen.js"></script>
+  <script defer src="assets/js/data-pelvis-perineum.js"></script>
+  <script defer src="assets/js/data-glossary.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/glossary-page.js"></script>
+</body>
+</html>

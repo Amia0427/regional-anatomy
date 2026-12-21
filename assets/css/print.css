@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Regional Anatomy Study Library — Print / PDF Export Stylesheet
+   ========================================================================== */
+
+[data-print-expanded="true"] .print-reveal {
+  display: block !important;
+}
+
+[data-print-expanded="true"] .is-masked {
+  filter: none !important;
+  transition: none !important;
+  user-select: auto !important;
+}
+
+[data-print-expanded="true"] .is-masked::after {
+  display: none !important;
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+    overflow: visible !important;
+  }
+
+  .site-header,
+  .sidebar-toc,
+  .drawer-backdrop,
+  .layer-controls,
+  .quiz-actions,
+  .quiz-toolbar-bar,
+  .search-modal,
+  .lightbox-modal,
+  .term-popover,
+  .nav-drawer-btn,
+  .toc-drawer-btn,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .page-shell {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .main-content,
+  .main-content--wide {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .page-hero,
+  .card,
+  .callout,
+  .layer-item,
+  .atlas-fig,
+  .svg-card,
+  .quiz-card,
+  .glossary-mini-card,
+  .stat-card,
+  .region-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .page-title,
+  .section-heading,
+  .subsection-heading,
+  .card-title,
+  .region-card-title,
+  .glossary-mini-cn {
+    color: #000000 !important;
+  }
+
+  .page-subtitle,
+  .text-muted,
+  .source-cite,
+  .atlas-fig figcaption,
+  .svg-caption {
+    color: #334155 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  .term-ref {
+    color: #000000 !important;
+    border-bottom: 1px dotted #475569 !important;
+  }
+
+  .badge {
+    border: 1px solid #94a3b8 !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  .data-table {
+    min-width: 0 !important;
+    font-size: 9.5pt;
+  }
+
+  .data-table thead th {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+  }
+
+  .layer-summary {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+  }
+
+  .layer-depth {
+    background: #1e293b !important;
+    color: #ffffff !important;
+  }
+
+  .print-reveal,
+  .quiz-explanation.print-reveal {
+    display: block !important;
+  }
+
+  .is-masked {
+    filter: none !important;
+    transition: none !important;
+    color: #000000 !important;
+    opacity: 1 !important;
+    user-select: auto !important;
+  }
+
+  .is-masked::after {
+    display: none !important;
+  }
+
+  .svg-card svg {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .atlas-fig img {
+    max-height: 260px;
+  }
+}

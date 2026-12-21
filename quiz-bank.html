@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>局部解剖学期末复习学习库 — 全题型实战题库与错题本</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/print.css" media="print" />
+  <style>
+    /* Quiz Bank Scoped Styles (Using Atlas Crisp Tokens) */
+    .quiz-filter-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .quiz-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .quiz-filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+
+    .quiz-search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .quiz-reset-confirm {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-bd);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .quiz-reset-confirm.is-open {
+      display: flex;
+    }
+
+    .quiz-card.is-deeplink-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+    }
+
+    .quiz-pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    @media print {
+      .quiz-filter-panel,
+      .quiz-reset-confirm,
+      .quiz-pagination-bar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-region="quiz-bank">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-badge" aria-hidden="true">局</span>
+        <span class="brand-text">局部解剖学复习库</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览绪论</a>
+        <a class="nav-link" href="lower-limb.html">下肢</a>
+        <a class="nav-link" href="upper-limb.html">上肢</a>
+        <a class="nav-link" href="neck.html">颈部</a>
+        <a class="nav-link" href="thorax.html">胸部</a>
+        <a class="nav-link" href="abdomen.html">腹部</a>
+        <a class="nav-link" href="pelvis-perineum.html">盆部会阴</a>
+        <a class="nav-link" href="glossary.html">名词解释</a>
+        <a class="nav-link is-active" href="quiz-bank.html">实战题库</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn toc-drawer-btn" aria-label="打开本页目录" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span>目录</span>
+        </button>
+        <button type="button" class="icon-btn search-trigger" aria-label="全库离线检索">
+          <span aria-hidden="true">🔍</span><span class="btn-label-hide-sm">搜索</span><span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" aria-label="切换深浅色主题" aria-pressed="false">
+          <span aria-hidden="true">☾</span><span class="btn-label-hide-sm">深色</span>
+        </button>
+        <button type="button" class="icon-btn print-btn" aria-label="一键展开并打印或导出PDF">
+          <span aria-hidden="true">🖨</span><span class="btn-label-hide-sm">打印/PDF</span>
+        </button>
+        <button type="button" class="icon-btn nav-drawer-btn" aria-label="打开页面导航菜单" aria-expanded="false">
+          <span>导航</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar-toc" aria-label="本页目录"></aside>
+
+    <main class="main-content" data-region="quiz-bank">
+      <section class="page-hero" id="sec-quiz-dashboard">
+        <div class="hero-eyebrow">人体解剖学 B · 全题型实战题库与错题本</div>
+        <h1 class="page-title">局部解剖学全题型实战题库</h1>
+        <p class="page-subtitle">
+          六个区域共 272 题。<span class="badge badge-origin-source">课件原题/原病例</span>保留原题面；<span class="badge badge-origin-adapted">据课件改编</span>调整题型、措辞或设问；<span class="badge badge-origin-ext">考点拓展</span>为自拟练习或病例，所列资料是知识依据。
+        </p>
+
+        <div class="dashboard-grid" aria-label="题库做题进度统计">
+          <div class="stat-card">
+            <div class="stat-label">总题数</div>
+            <div class="stat-value" id="qb-stat-total">0</div>
+            <div class="stat-sub" id="qb-stat-filtered-sub">当前筛选 0 题</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">已做</div>
+            <div class="stat-value" id="qb-stat-done">0</div>
+            <div class="stat-sub">自动保存至本地浏览器</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">正确率</div>
+            <div class="stat-value" id="qb-stat-accuracy">0%</div>
+            <div class="stat-sub" id="qb-stat-correct-sub">答对 0 题</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">错题数</div>
+            <div class="stat-value" id="qb-stat-wrong">0</div>
+            <div class="stat-sub">答错或自评错题自动入本</div>
+          </div>
+        </div>
+
+        <div class="layer-controls" style="margin-top:14px;margin-bottom:0;">
+          <button type="button" class="btn btn-sm" id="qb-quick-wrong-btn">仅看错题复习</button>
+          <button type="button" class="btn btn-sm" id="qb-quick-source-btn">仅看课件原题/原病例</button>
+          <button type="button" class="btn btn-sm" id="qb-clear-progress-btn">清空本题库进度</button>
+        </div>
+
+        <div class="quiz-reset-confirm" id="qb-reset-confirm" role="alert">
+          <span>确认清空全部做题记录、已选答案与错题本吗？（此操作不可恢复）</span>
+          <button type="button" class="btn btn-sm btn-primary" id="qb-confirm-clear-btn">确认清空</button>
+          <button type="button" class="btn btn-sm" id="qb-cancel-clear-btn">取消</button>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-heading" id="sec-quiz-filters">
+          <span>一、多维筛选与题库检索</span>
+          <span class="badge badge-source">按区 / 题型 / 来源 / 状态</span>
+        </h2>
+
+        <div class="quiz-filter-panel" id="qb-filter-panel">
+          <div class="quiz-filter-row" aria-label="按解剖区域筛选">
+            <span class="quiz-filter-label">解剖区域</span>
+            <button type="button" class="filter-chip is-active" data-qb-region="all">全部区域</button>
+            <button type="button" class="filter-chip" data-qb-region="lower-limb">下肢</button>
+            <button type="button" class="filter-chip" data-qb-region="upper-limb">上肢</button>
+            <button type="button" class="filter-chip" data-qb-region="neck">颈部</button>
+            <button type="button" class="filter-chip" data-qb-region="thorax">胸部</button>
+            <button type="button" class="filter-chip" data-qb-region="abdomen">腹部</button>
+            <button type="button" class="filter-chip" data-qb-region="pelvis-perineum">盆部与会阴</button>
+          </div>
+
+          <div class="quiz-filter-row" aria-label="按题型筛选">
+            <span class="quiz-filter-label">题目类型</span>
+            <button type="button" class="filter-chip is-active" data-qb-type="all">全部题型</button>
+            <button type="button" class="filter-chip" data-qb-type="choice">单选题 / 多选</button>
+            <button type="button" class="filter-chip" data-qb-type="fill_order">填空与排序</button>
+            <button type="button" class="filter-chip" data-qb-type="short">简答论述</button>
+            <button type="button" class="filter-chip" data-qb-type="case">病例分析</button>
+          </div>
+
+          <div class="quiz-filter-row" aria-label="按来源筛选">
+            <span class="quiz-filter-label">题目来源</span>
+            <button type="button" class="filter-chip is-active" data-qb-origin="all">全部来源</button>
+            <button type="button" class="filter-chip" data-qb-origin="课件原题/原病例">仅看课件原题/原病例</button>
+            <button type="button" class="filter-chip" data-qb-origin="据课件改编">据课件改编</button>
+            <button type="button" class="filter-chip" data-qb-origin="考点拓展">考点拓展</button>
+          </div>
+
+          <div class="quiz-filter-row" aria-label="按作答状态筛选">
+            <span class="quiz-filter-label">作答状态</span>
+            <button type="button" class="filter-chip is-active" data-qb-status="all">全部</button>
+            <button type="button" class="filter-chip" data-qb-status="unanswered">未做</button>
+            <button type="button" class="filter-chip" data-qb-status="wrong">仅看错题</button>
+          </div>
+
+          <div class="quiz-filter-row">
+            <span class="quiz-filter-label">关键词</span>
+            <input
+              type="search"
+              id="qb-search-input"
+              class="quiz-search-input"
+              placeholder="在题库内搜索题干、选项、解析、出处（如：斜疝、喉返神经、胰头癌）..."
+              aria-label="在题库内检索"
+            />
+            <button type="button" class="btn btn-sm" id="qb-reset-filters-btn">重置筛选</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-heading" id="sec-quiz-list">
+          <span>二、实战试题列表</span>
+          <span class="badge badge-ai" id="qb-list-badge" aria-live="polite"></span>
+        </h2>
+
+        <div class="quiz-toolbar-bar">
+          <span id="qb-summary-bar" style="font-size:0.88rem;font-weight:600;">正在加载题库数据...</span>
+          <div class="quiz-filter-row" style="gap:6px;">
+            <button type="button" class="filter-chip is-active" data-qb-view="all">全部显示</button>
+            <button type="button" class="filter-chip" data-qb-view="paged">分页显示 (每页 30 题)</button>
+          </div>
+        </div>
+
+        <div id="qb-question-container"></div>
+
+        <div class="quiz-pagination-bar" id="qb-pagination-bar" style="display:none;">
+          <button type="button" class="btn btn-sm" id="qb-prev-page-btn">← 上一页</button>
+          <span id="qb-page-info" style="font-size:0.86rem;font-weight:600;">第 1 / 1 页</span>
+          <button type="button" class="btn btn-sm" id="qb-next-page-btn">下一页 →</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p style="margin:0;">局部解剖学（人体解剖学 B）离线复习学习库 · 课程资料与拓展练习</p>
+  </footer>
+
+  <script defer src="assets/js/data-registry.js"></script>
+  <script defer src="assets/js/data-intro.js"></script>
+  <script defer src="assets/js/data-lower-limb.js"></script>
+  <script defer src="assets/js/data-upper-limb.js"></script>
+  <script defer src="assets/js/data-neck.js"></script>
+  <script defer src="assets/js/data-thorax.js"></script>
+  <script defer src="assets/js/data-abdomen.js"></script>
+  <script defer src="assets/js/data-pelvis-perineum.js"></script>
+  <script defer src="assets/js/data-glossary.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/quiz-page.js"></script>
+</body>
+</html>
